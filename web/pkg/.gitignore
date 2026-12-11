@@ -1,5 +1,1 @@
-# Allow committed web/pkg build artifacts for GitHub Pages deployment
-!strobe.js
-!strobe_bg.wasm
-!strobe.d.ts
-!strobe_bg.wasm.d.ts
+*
