@@ -82,6 +82,50 @@ bash tests/run.sh
 
 The runner compiles and executes each testbench under `tests/`. The same suite runs on pushes and pull requests in GitHub Actions.
 
+## Your first circuit: a half adder
+
+A half adder adds two single bits. It has two inputs, A and B, and two
+outputs: SUM, the low bit of the result, and CARRY, the high bit. Building
+one takes a couple of minutes and covers placing components, wiring pins,
+toggling switches and reading outputs.
+
+If you are running Strobe locally, start it first with the build and serve
+steps in [Building and running](#building-and-running) above, then open it
+in your browser.
+
+1. In the palette on the left, under **Primitives**, click **Half adder**.
+   A block labelled HALF ADDER appears on the canvas, with A and B pins on
+   its left side and SUM and CARRY pins on its right. Drag it if you want
+   more room around it.
+2. Under **Sources & I/O**, click **Switch** twice to add two switches.
+   Drag one to the left of the A pin and the other to the left of the B
+   pin. Each switch shows its current value, starting at `SW: 0`.
+3. Click **Output** twice, under **Sources & I/O**, and drag one output to
+   the right of SUM and the other to the right of CARRY.
+4. Wire it up: drag from a switch pin to the A pin and release to connect,
+   then do the same from the second switch to B. Wire SUM to the first
+   output and CARRY to the second the same way. A wire dropped on the grid
+   instead of a pin leaves a free endpoint you can drag onto the pin.
+5. Click a switch to toggle it between 0 and 1. The simulation runs as
+   you work (the toolbar button reads **Pause** while it is running), and
+   each output lights green for 1 and stays grey for 0. If an output is
+   red or yellow instead, a pin is unconnected or contended, so check
+   that wire first.
+
+Try all four input combinations and check the outputs against this table:
+
+| A | B | SUM | CARRY |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+The last row is the interesting one: 1 + 1 is 2, which is `10` in binary,
+so SUM goes back to 0 and CARRY takes the 1. From here, the
+[editor basics](#using-the-editor) below cover wire tools, shortcuts and
+the waveform viewer.
+
 ## Using the editor
 
 ### Basics
